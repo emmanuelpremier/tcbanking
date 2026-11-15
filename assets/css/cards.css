@@ -1,0 +1,715 @@
+/* ============================================================================
+   T&C Banking - cards.css
+   Cards page. Self-contained: every rule is scoped to .cards-page and uses
+   its own tokens, so it never changes other pages and does not depend on
+   classes from other stylesheets (except the Home .bank-card look).
+   Ivory + forest private-bank style. No gradients, glows or animations.
+   ========================================================================== */
+
+.cards-page {
+    --c-paper: #F7F4EC;
+    --c-paper-2: #EFEADD;
+    --c-ink: #14201A;
+    --c-soft: #55625A;
+    --c-forest: #0F3D2E;
+    --c-forest-deep: #0A2A20;
+    --c-brass: #A88B4A;
+    --c-rule: #D9D2C0;
+    --c-positive: #2F6B4F;
+    --c-negative: #8C3B32;
+
+    padding-top: 48px;
+    padding-bottom: 72px;
+    color: var(--c-ink);
+}
+
+/* hidden must always win inside this page */
+.cards-page [hidden] {
+    display: none !important;
+}
+
+.cards-page *,
+.cards-page *::before,
+.cards-page *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Intro ---------- */
+.cards-intro {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-label {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-brass);
+}
+
+.cards-title {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--c-ink);
+}
+
+.cards-lede {
+    margin: 0 0 24px;
+    max-width: 560px;
+    color: var(--c-soft);
+}
+
+.cards-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.cards-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.cards-jump a:hover {
+    color: var(--c-forest);
+    border-bottom-color: var(--c-forest);
+}
+
+.cards-page a:focus-visible,
+.cards-page button:focus-visible {
+    outline: 2px solid var(--c-forest);
+    outline-offset: 2px;
+}
+
+/* ---------- Sections ---------- */
+.cards-section {
+    padding-top: 56px;
+    scroll-margin-top: 100px;
+}
+
+.cards-head {
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--c-ink);
+}
+
+.cards-note {
+    margin: 0 0 20px;
+    max-width: 620px;
+    font-size: 0.9rem;
+    color: var(--c-soft);
+}
+
+.cards-two {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (min-width: 901px) {
+    .cards-two {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+}
+
+/* ---------- The card ---------- */
+.cards-card-wrap {
+    position: relative;
+    max-width: 440px;
+}
+
+.cards-card-wrap.is-frozen .bank-card {
+    opacity: 0.55;
+}
+
+.cards-frozen-tag {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--c-paper);
+    background: var(--c-negative);
+    border-radius: 3px;
+}
+
+.cards-statusline {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+    color: var(--c-soft);
+}
+
+.cards-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-positive);
+    border: 1px solid var(--c-positive);
+    border-radius: 3px;
+}
+
+.cards-card-wrap.is-frozen .cards-pill {
+    color: var(--c-negative);
+    border-color: var(--c-negative);
+}
+
+/* ---------- Card details ---------- */
+.cards-details {
+    margin: 0;
+    padding: 8px 24px;
+    border: 1px solid var(--c-rule);
+    border-radius: 3px;
+    background: var(--c-paper);
+}
+
+.cards-details__row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-details__row:last-child {
+    border-bottom: 0;
+}
+
+.cards-details dt {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+}
+
+.cards-details dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--c-ink);
+    overflow-wrap: anywhere;
+}
+
+.cards-details__sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--c-soft);
+}
+
+@media (max-width: 480px) {
+    .cards-details__row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+/* ---------- Boxes ---------- */
+.cards-box {
+    padding: 24px;
+    border: 1px solid var(--c-rule);
+    border-radius: 3px;
+    background: var(--c-paper);
+}
+
+/* ---------- Switches ---------- */
+.cards-switch {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-switch:first-child {
+    padding-top: 0;
+}
+
+.cards-switch:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.cards-switch__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.cards-switch__track {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 24px;
+    background: var(--c-paper-2);
+    border: 1px solid var(--c-soft);
+    border-radius: 4px;
+}
+
+.cards-switch__knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: var(--c-soft);
+    border-radius: 2px;
+}
+
+.cards-switch__btn[aria-checked="true"] .cards-switch__track {
+    background: var(--c-forest);
+    border-color: var(--c-forest);
+}
+
+.cards-switch__btn[aria-checked="true"] .cards-switch__knob {
+    left: 23px;
+    background: var(--c-paper);
+}
+
+.cards-switch__btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.cards-switch__label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--c-ink);
+}
+
+.cards-switch__help {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--c-soft);
+}
+
+.cards-switch__state {
+    min-width: 28px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+    text-align: right;
+}
+
+/* ---------- Chips (radios) ---------- */
+.cards-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.cards-legend {
+    padding: 0;
+    margin: 0 0 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+}
+
+.cards-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cards-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--c-ink);
+    background: var(--c-paper-2);
+    border: 1px solid var(--c-rule);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cards-chip:hover {
+    border-color: var(--c-brass);
+}
+
+.cards-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cards-chip.is-selected {
+    background: var(--c-paper);
+    border-color: var(--c-forest);
+    box-shadow: inset 0 0 0 1px var(--c-forest);
+    font-weight: 600;
+}
+
+.cards-chip:focus-within {
+    outline: 2px solid var(--c-forest);
+    outline-offset: 2px;
+}
+
+.cards-live {
+    min-height: 1.4em;
+    margin: 16px 0 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-positive);
+}
+
+/* ---------- Gift card tiles ---------- */
+.cards-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.cards-tile {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 20px;
+    border: 1px solid var(--c-rule);
+    border-radius: 3px;
+    background: var(--c-paper);
+}
+
+.cards-tile__logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--c-forest);
+    border: 1px solid var(--c-rule);
+    border-radius: 50%;
+}
+
+.cards-tile__brand {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.cards-tile__value {
+    font-size: 0.95rem;
+    color: var(--c-soft);
+}
+
+/* ---------- Tabs ---------- */
+.cards-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-tab {
+    min-height: 44px;
+    padding: 0 0 4px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+}
+
+.cards-tab:hover {
+    color: var(--c-ink);
+}
+
+.cards-tab[aria-selected="true"] {
+    color: var(--c-ink);
+    border-bottom-color: var(--c-brass);
+}
+
+.cards-panel {
+    max-width: 560px;
+    padding: 24px;
+    border: 1px solid var(--c-rule);
+    border-radius: 3px;
+    background: var(--c-paper);
+}
+
+.cards-panel--wide {
+    max-width: 640px;
+}
+
+/* ---------- Form fields (bottom-border only) ---------- */
+.cards-field {
+    margin: 0 0 24px;
+}
+
+.cards-field__label {
+    display: block;
+    padding: 0;
+    margin: 0 0 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-soft);
+}
+
+.cards-line {
+    border-bottom: 1px solid var(--c-soft);
+}
+
+.cards-line:focus-within {
+    border-bottom-color: var(--c-forest);
+}
+
+.cards-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    font-family: inherit;
+    font-size: 1rem; /* 16px keeps phones from zooming in */
+    color: var(--c-ink);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+}
+
+.cards-input::placeholder {
+    color: var(--c-soft);
+    opacity: 0.7;
+}
+
+textarea.cards-input {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.cards-counter {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    color: var(--c-soft);
+    text-align: right;
+}
+
+.cards-error {
+    margin: 6px 0 0;
+    font-size: 0.82rem;
+    color: var(--c-negative);
+}
+
+.cards-balance {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--c-soft);
+}
+
+.cards-balance strong {
+    color: var(--c-ink);
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.cards-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-paper);
+    background: var(--c-forest);
+    border: 1px solid var(--c-forest);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cards-btn:hover {
+    background: var(--c-forest-deep);
+    border-color: var(--c-forest-deep);
+}
+
+.cards-btn--ghost {
+    color: var(--c-forest);
+    background: transparent;
+    border-color: var(--c-forest);
+}
+
+.cards-btn--ghost:hover {
+    color: var(--c-paper);
+}
+
+/* ---------- Success and empty states ---------- */
+.cards-success {
+    padding: 8px 0;
+}
+
+.cards-success__title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--c-positive);
+}
+
+.cards-success__ref {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    color: var(--c-soft);
+}
+
+.cards-success__ref span {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--c-ink);
+}
+
+.cards-success .cards-btn {
+    margin-top: 8px;
+}
+
+.cards-empty {
+    margin: 0;
+    padding: 16px;
+    color: var(--c-soft);
+    background: var(--c-paper-2);
+    border: 1px dashed var(--c-rule);
+    border-radius: 3px;
+}
+
+/* ---------- Received list ---------- */
+.cards-received {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cards-received__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-rule);
+}
+
+.cards-received__row:first-child {
+    padding-top: 0;
+}
+
+.cards-received__row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.cards-received__main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cards-received__main span {
+    font-size: 0.85rem;
+    color: var(--c-soft);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+    .cards-page {
+        padding-top: 32px;
+    }
+
+    .cards-box,
+    .cards-panel {
+        padding: 20px 16px;
+    }
+
+    .cards-received__row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cards-tiles {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cards-tile {
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 16px;
+    }
+
+    .cards-tile__logo {
+        margin-bottom: 0;
+    }
+
+    .cards-chip {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+    }
+}
