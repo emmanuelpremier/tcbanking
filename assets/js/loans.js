@@ -466,6 +466,40 @@ form.addEventListener('submit', function (event) {
 	successBox.focus();
 });
 
+// "Apply for this loan" copies the calculator values into the form
+var applyBtn = document.getElementById('loans-apply-btn');
+if (applyBtn) {
+    applyBtn.addEventListener('click', function () {
+        // If an earlier application was received, bring the form back first
+        if (!successBox.hidden) {
+            resetForm();
+        }
+
+        // Copy the loan type and amount from the calculator
+        typeField.value = current.key;
+        var calcAmount = parseAmount(amountInput.value);
+        formAmountField.value = isNaN(calcAmount) ? '' : formatInt(calcAmount);
+        setFieldError(typeField, '');
+        setFieldError(formAmountField, '');
+
+        // Scroll to the form (no smooth scrolling if the user prefers reduced motion)
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('loans-apply').scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start'
+        });
+
+        // Focus the first field the person still has to fill in
+        var toFill = [nameField, emailField, incomeField];
+        for (var t = 0; t < toFill.length; t++) {
+            if (!toFill[t].value.trim()) {
+                toFill[t].focus({ preventScroll: true });
+                break;
+            }
+        }
+    });
+}
+
 // Reset the form back to its starting state
 function resetForm() {
 	form.reset();
