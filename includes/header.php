@@ -16,6 +16,7 @@ $navItems = [
     'home' => 'Home',
     'accounts' => 'Accounts',
     'transfers' => 'Transfers',
+    'cards' => 'Cards',
     'loans' => 'Loans',
     'about' => 'About',
     'contact' => 'Contact',

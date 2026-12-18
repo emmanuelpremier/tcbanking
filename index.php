@@ -81,7 +81,7 @@ require __DIR__ . '/includes/header.php';
                     </span>
                     Receive
                 </button>
-                <button class="action-btn" type="button">
+                <a class="action-btn" href="<?= BASE_URL ?>cards.php#buy-gift-card">
                     <span class="action-btn__icon" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -93,7 +93,7 @@ require __DIR__ . '/includes/header.php';
                         </svg>
                     </span>
                     Buy Gift Card
-                </button>
+                </a>
                 <button class="action-btn" type="button">
                     <span class="action-btn__icon" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"

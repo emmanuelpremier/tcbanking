@@ -171,7 +171,7 @@ body .nav-toggle {
 
     body .primary-nav .nav-list {
         display: flex;
-        gap: 24px;
+        gap: 20px;
     }
 
     /* Header actions: flush right on the grid. */
@@ -220,7 +220,8 @@ body .nav-toggle {
     }
 
     body .primary-nav .nav-list {
-        gap: 18px;
+        display: flex;
+        gap: 14px;
     }
 
     body .header-actions {
