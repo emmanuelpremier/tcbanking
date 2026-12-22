@@ -1,0 +1,224 @@
+.about-page [hidden]{display:none !important}
+
+/* ============================================================================
+   T&C Banking - about.css
+   About page. Self-contained: every selector is scoped to .about-page and uses
+   its own tokens, so it never touches other pages. Ivory + forest style.
+   No gradients, glows, glassmorphism, box-shadows or animations.
+   ============================================================================ */
+
+.about-page {
+    --about-paper: #F7F4EC;
+    --about-paper-2: #EFEADD;
+    --about-ink: #14201A;
+    --about-ink-soft: #55625A;
+    --about-forest: #0F3D2E;
+    --about-forest-deep: #0A2A20;
+    --about-brass: #A88B4A;
+    --about-brass-soft: #D8C79A;
+    --about-rule: #D9D2C0;
+
+    box-sizing: border-box;
+    font-family: inherit;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    color: var(--about-ink);
+    overflow-wrap: anywhere;
+}
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+    box-sizing: border-box;
+}
+
+/* Transitions: colour/border-color only. Removed when reduced motion is preferred. */
+.about-page a {
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-page a {
+        transition: none;
+    }
+}
+
+/* ---------- Intro ---------- */
+
+.about-page .about-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--about-brass);
+}
+
+.about-page .about-title {
+    margin: 0 0 16px;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+}
+
+.about-page .about-lede {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--about-ink-soft);
+    max-width: 60ch;
+}
+
+/* ---------- Sections ---------- */
+
+.about-page .about-section {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--about-rule);
+}
+
+.about-page .about-h2 {
+    margin: 0 0 24px;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 500;
+}
+
+/* ---------- Our story ---------- */
+
+.about-page .about-story__body {
+    max-width: 68ch;
+}
+
+.about-page .about-story__body p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--about-ink-soft);
+}
+
+.about-page .about-story__body p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Values ---------- */
+
+.about-page .about-values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.about-page .about-card {
+    padding: 24px;
+    background: var(--about-paper-2);
+    border: 1px solid var(--about-rule);
+    border-radius: 3px;
+}
+
+.about-page .about-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    color: var(--about-forest);
+    border: 1px solid var(--about-rule);
+    border-radius: 3px;
+    background: var(--about-paper);
+}
+
+.about-page .about-card__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.about-page .about-card__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--about-ink-soft);
+}
+
+/* ---------- Closing call to action ---------- */
+
+.about-page .about-cta {
+    padding: 48px 40px;
+    background: var(--about-forest);
+    color: var(--about-paper);
+    border-top: 0;
+    border-radius: 3px;
+}
+
+.about-page .about-cta .about-h2 {
+    margin-bottom: 12px;
+    color: var(--about-paper);
+}
+
+.about-page .about-cta__text {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--about-brass-soft);
+    max-width: 52ch;
+}
+
+.about-page .about-cta__btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--about-forest);
+    background: var(--about-paper);
+    border: 1px solid var(--about-paper);
+    border-radius: 3px;
+}
+
+.about-page .about-cta__btn:hover {
+    background: var(--about-paper-2);
+    border-color: var(--about-brass-soft);
+}
+
+.about-page .about-cta__btn:focus-visible {
+    outline: 2px solid var(--about-brass-soft);
+    outline-offset: 3px;
+}
+
+.about-page .about-cta__note {
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--about-brass-soft);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+    .about-page .about-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .about-page {
+        padding: 32px 16px 64px;
+    }
+
+    .about-page .about-section {
+        margin-top: 48px;
+        padding-top: 32px;
+    }
+
+    .about-page .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page .about-cta {
+        padding: 32px 20px;
+    }
+}
